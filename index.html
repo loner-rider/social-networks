@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sergio's Social Media Links">
+    <title>Sergio | Social Links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0f;
+            --bg-elevated: #12121a;
+            --fg: #f0f0f5;
+            --fg-muted: #888899;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --border: #2a2a3a;
+            --card-bg: #16161f;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #fafafa;
+                --bg-elevated: #ffffff;
+                --fg: #1a1a2e;
+                --fg-muted: #666677;
+                --accent: #4f46e5;
+                --accent-hover: #4338ca;
+                --border: #e4e4e7;
+                --card-bg: #ffffff;
+            }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #a855f7);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 4px 24px rgba(99, 102, 241, 0.3);
+        }
+
+        .name {
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .bio {
+            color: var(--fg-muted);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--fg);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.2s ease;
+        }
+
+        .link-card:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+        }
+
+        .link-card:hover::before {
+            transform: scaleY(1);
+            transform-origin: top;
+        }
+
+        .link-card:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .icon-wrapper {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+
+        .icon-wrapper svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--fg);
+        }
+
+        .link-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .link-name {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .link-handle {
+            font-size: 0.85rem;
+            color: var(--fg-muted);
+        }
+
+        .arrow {
+            width: 20px;
+            height: 20px;
+            stroke: var(--fg-muted);
+            transition: stroke 0.2s ease, transform 0.2s ease;
+        }
+
+        .link-card:hover .arrow {
+            stroke: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--fg-muted);
+            font-size: 0.8rem;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .name { font-size: 1.5rem; }
+            .avatar { width: 80px; height: 80px; font-size: 2rem; }
+            .link-card { padding: 0.875rem 1rem; }
+            .icon-wrapper { width: 40px; height: 40px; }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile { animation: fadeUp 0.6s ease-out; }
+        .links .link-card { opacity: 0; animation: fadeUp 0.5s ease-out forwards; }
+        .links .link-card:nth-child(1) { animation-delay: 0.1s; }
+        .links .link-card:nth-child(2) { animation-delay: 0.15s; }
+        .links .link-card:nth-child(3) { animation-delay: 0.2s; }
+        .links .link-card:nth-child(4) { animation-delay: 0.25s; }
+        .links .link-card:nth-child(5) { animation-delay: 0.3s; }
+        .links .link-card:nth-child(6) { animation-delay: 0.35s; }
+        .links .link-card:nth-child(7) { animation-delay: 0.4s; }
+        .links .link-card:nth-child(8) { animation-delay: 0.45s; }
+        .footer { animation: fadeUp 0.6s ease-out 0.5s forwards; opacity: 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile">
+            <div class="avatar" aria-hidden="true">S</div>
+            <h1 class="name">Sergio</h1>
+            <p class="bio">Software Developer & Tech Enthusiast</p>
+        </div>
+
+        <nav class="links" aria-label="Social media links">
+            <!-- GitHub -->
+            <a href="https://github.com/yourusername" class="link-card" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                </div>
+                <div class="link-info">
+                    <div class="link-name">GitHub</div>
+                    <div class="link-handle">@yourusername</div>
+                </div>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com/in/yourusername" class="link-card" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                </div>
+                <div class="link-info">
+                    <div class="link-name">LinkedIn</div>
+                    <div class="link-handle">@yourusername</div>
+                </div>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- Twitter / X -->
+            <a href="https://x.com/yourusername" class="link-card" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+                    </svg>
+                </div>
+                <div class="link-info">
+                    <div class="link-name">X (Twitter)</div>
+                    <div class="link-handle">@yourusername</div>
+                </div>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/yourusername" class="link-card" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </div>
+                <div class="link-info">
+                    <div class="link-name">Instagram</div>
+                    <div class="link-handle">@yourusername</div>
+                </div>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://youtube.com/@yourusername" class="link-card" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
+                        <polygon points="10 15 15 12 10 9"></polygon>
+                    </svg>
+                </div>
+                <div class="link-info">
+                    <div class="link-name">YouTube</div>
+                    <div class="link-handle">@yourusername</div>
+                </div>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- Dev.to -->
+            <a href="https://dev.to/yourusername" class="link-card" target="_blank" rel="noopener noreferrer" aria-label="Dev.to">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                        <path d="M2 17l10 5 10-5"></path>
+                        <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <div class="link-info">
+                    <div class="link-name">Dev.to</div>
+                    <div class="link-handle">@yourusername</div>
+                </div>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:your.email@example.com" class="link-card" target="_blank" rel="noopener noreferrer" aria-label="Email">
+                <div class="icon-wrapper" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+                <div class="link-info">
+                    <div class="link-name">Email</div>
+                    <div class="link-handle">your.email@example.com</div>
+                </div>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </nav>
+
+        <footer class="footer">
+            Made with <span style="color: #ef4444;">♥</span> by Sergio • Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+        </footer>
+    </div>
+</body>
+</html>
