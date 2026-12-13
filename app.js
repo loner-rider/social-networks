@@ -10,8 +10,8 @@ const SOCIAL_LINKS = [
     {
         id: 'github',
         name: 'GitHub',
-        handle: '@yourusername',
-        url: 'https://github.com/yourusername',
+        handle: '@loner-rider',
+        url: 'https://github.com/loner-rider',
         icon: 'github',
         color: '#24292e'
     },
@@ -34,8 +34,8 @@ const SOCIAL_LINKS = [
     {
         id: 'instagram',
         name: 'Instagram',
-        handle: '@yourusername',
-        url: 'https://instagram.com/yourusername',
+        handle: '@sergiorg_03',
+        url: 'https://instagram.com/sergiorg_03',
         icon: 'instagram',
         color: '#E4405F'
     },
